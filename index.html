@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LeadzIn – We Learn, We Earn, We Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   LEADZIN BRAND PALETTE
+   Purple  : #9e4a88  (primary)
+   Pink    : #ef7280  (secondary)
+   Amber   : #f7b868  (accent)
+   Dark BG : #0f0a14
+   Card    : #1a1025
+   Card2   : #221535
+   Muted   : #a89ab8
+   Border  : rgba(158,74,136,0.2)
+══════════════════════════════════════════ */
+:root{
+  --purple:    #9e4a88;
+  --purple-d:  #7c3a6b;
+  --purple-l:  #b85ca3;
+  --pink:      #ef7280;
+  --pink-d:    #d45a6a;
+  --amber:     #f7b868;
+  --amber-d:   #e09a44;
+  --bg:        #0f0a14;
+  --bg2:       #130d1a;
+  --card:      #1a1025;
+  --card2:     #221535;
+  --border:    rgba(158,74,136,0.22);
+  --border2:   rgba(255,255,255,0.06);
+  --text:      #f2eef8;
+  --muted:     #a89ab8;
+  --white:     #ffffff;
+  --grad:      linear-gradient(135deg,#9e4a88,#ef7280);
+  --grad2:     linear-gradient(135deg,#ef7280,#f7b868);
+  --grad3:     linear-gradient(135deg,#9e4a88,#f7b868);
+  --r:         14px;
+  --fh:        'Montserrat',sans-serif;
+  --fb:        'Open Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:16px;line-height:1.65;overflow-x:hidden}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;padding-top:72px}
+.page.active{display:block}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:9999;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(15,10,20,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background .3s}
+.nav-logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;cursor:pointer}
+.logo-badge{width:40px;height:40px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:.95rem;font-weight:900;color:#fff;letter-spacing:-1px;box-shadow:0 4px 16px rgba(158,74,136,.4)}
+.logo-text{font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--text);letter-spacing:-.5px}
+.logo-text span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-family:var(--fh);font-size:.83rem;font-weight:600;letter-spacing:.3px;transition:color .2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active-link{color:var(--pink)}
+.nav-dropdown{position:relative}
+.nav-dropdown>a::after{content:' ▾';font-size:.65rem;color:var(--amber)}
+.dd{position:absolute;top:calc(100%+12px);left:0;background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:.5rem;min-width:220px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .25s;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.nav-dropdown:hover .dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:block;padding:.6rem 1rem;border-radius:8px;color:var(--muted);font-size:.87rem;transition:all .15s;white-space:nowrap}
+.dd a:hover{background:rgba(158,74,136,.12);color:var(--pink)}
+.nav-acts{display:flex;gap:.7rem;align-items:center}
+.btn-ghost{padding:.5rem 1.2rem;border:1.5px solid var(--border);border-radius:8px;background:transparent;color:var(--muted);font-family:var(--fh);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-ghost:hover{border-color:var(--pink);color:var(--pink)}
+.btn-pri{padding:.55rem 1.4rem;background:var(--grad);border:none;border-radius:8px;color:#fff;font-family:var(--fh);font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;letter-spacing:.3px;box-shadow:0 4px 18px rgba(158,74,136,.35)}
+.btn-pri:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(158,74,136,.5)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hbg span{width:24px;height:2px;background:var(--pink);border-radius:2px;transition:.3s}
+.mob-menu{display:none;position:fixed;inset:72px 0 0 0;background:var(--bg2);z-index:9998;border-top:1px solid var(--border);flex-direction:column;padding:1.5rem 5%;gap:0;overflow-y:auto}
+.mob-menu.open{display:flex}
+.mob-menu a{color:var(--text);text-decoration:none;font-family:var(--fh);font-size:.95rem;font-weight:600;padding:.9rem 0;border-bottom:1px solid var(--border2);transition:color .2s;cursor:pointer}
+.mob-menu a:hover{color:var(--pink)}
+
+/* ── SHARED ── */
+.wrap{max-width:1200px;margin:0 auto}
+.sec{padding:90px 5%;position:relative;z-index:1}
+.sec.alt{background:var(--bg2)}
+.sec-label{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fh);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--amber);margin-bottom:.8rem}
+.sec-label::before{content:'';width:20px;height:2px;background:var(--amber);border-radius:1px}
+.sec-title{font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;letter-spacing:-1px;line-height:1.15;margin-bottom:.8rem}
+.g{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.g2{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-sub{color:var(--muted);font-size:.97rem;line-height:1.7;max-width:560px}
+.sec-head{margin-bottom:3.5rem}
+.ctr{text-align:center}.ctr .sec-sub{margin:0 auto}
+.btn-lg{padding:.85rem 2.2rem;font-size:.95rem;border-radius:10px}
+.btn-outline{padding:.65rem 1.2rem;background:transparent;border:1.5px solid var(--border);border-radius:8px;color:var(--muted);font-family:var(--fh);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;text-align:center}
+.btn-outline:hover{border-color:var(--pink);color:var(--pink)}
+.btn-amber{background:linear-gradient(135deg,var(--amber),var(--amber-d));border:none;border-radius:8px;color:#2d1a00;font-family:var(--fh);font-size:.85rem;font-weight:800;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;padding:.65rem 1.2rem;text-align:center;letter-spacing:.3px}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(247,184,104,.35)}
+.fade-in{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.fade-in.vis{opacity:1;transform:none}
+
+/* ══════════════════════════════════════════
+   HOME PAGE
+══════════════════════════════════════════ */
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,rgba(158,74,136,.15) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(239,114,128,.08) 0%,transparent 50%),var(--bg)}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:58% 42%;gap:3rem;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(158,74,136,.12);border:1px solid rgba(158,74,136,.3);color:var(--pink);padding:.4rem 1rem;border-radius:50px;font-family:var(--fh);font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeUp .5s ease both}
+.hero h1{font-family:var(--fh);font-size:clamp(2rem,4vw,3.3rem);font-weight:900;line-height:1.1;letter-spacing:-1.5px;margin-bottom:1.5rem;animation:fadeUp .5s .1s ease both}
+.hero-sub{color:var(--muted);font-size:1rem;line-height:1.75;max-width:520px;margin-bottom:2.5rem;animation:fadeUp .5s .2s ease both}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.8rem;animation:fadeUp .5s .3s ease both}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap;animation:fadeUp .5s .4s ease both}
+.hstat strong{display:block;font-family:var(--fh);font-size:2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.hstat span{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:.2rem}
+/* Hero visual */
+.hero-vis{display:flex;align-items:center;justify-content:center;animation:floatIn .8s .2s ease both}
+.orbit{width:340px;height:340px;border-radius:50%;border:1px solid rgba(158,74,136,.2);display:flex;align-items:center;justify-content:center;position:relative;animation:spin 28s linear infinite}
+.orbit-inner{width:260px;height:260px;border-radius:50%;border:1px solid rgba(239,114,128,.15);display:flex;align-items:center;justify-content:center;animation:spin 20s linear infinite reverse;background:radial-gradient(circle,rgba(158,74,136,.08) 0%,transparent 70%)}
+.orbit-center{width:170px;height:170px;border-radius:50%;background:linear-gradient(135deg,var(--card),var(--card2));border:2px solid rgba(158,74,136,.35);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.3rem;box-shadow:0 0 60px rgba(158,74,136,.25);animation:none}
+.orbit-center .lz{font-family:var(--fh);font-size:2.5rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.orbit-center .tag{font-size:.48rem;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;font-weight:600;text-align:center;padding:0 .4rem;line-height:1.5}
+.odot{position:absolute;border-radius:50%}
+.odot.d1{width:10px;height:10px;background:var(--purple);top:-5px;left:50%;transform:translateX(-50%);box-shadow:0 0 12px var(--purple)}
+.odot.d2{width:8px;height:8px;background:var(--pink);bottom:-4px;left:50%;transform:translateX(-50%);box-shadow:0 0 10px var(--pink)}
+.odot.d3{width:8px;height:8px;background:var(--amber);right:-4px;top:50%;transform:translateY(-50%)}
+.odot.d4{width:6px;height:6px;background:rgba(255,255,255,.4);left:-3px;top:50%;transform:translateY(-50%)}
+
+/* Marquee */
+.marquee-bar{background:var(--grad);padding:.65rem 0;overflow:hidden;position:relative;z-index:1}
+.mtrack{display:flex;width:max-content;animation:marquee 25s linear infinite}
+.mitem{white-space:nowrap;padding:0 2rem;font-family:var(--fh);font-size:.8rem;font-weight:700;color:rgba(255,255,255,.9);text-transform:uppercase;letter-spacing:1px}
+.mitem::after{content:' ✦ ';color:rgba(255,255,255,.4);margin-left:1.5rem}
+
+/* Income cards */
+.income-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.icard{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.icard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.icard:hover{border-color:var(--border);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.icard:hover::before{transform:scaleX(1)}
+.iicon{width:52px;height:52px;border-radius:12px;background:rgba(158,74,136,.12);border:1px solid rgba(158,74,136,.2);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.2rem}
+.icard h3{font-family:var(--fh);font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.icard p{font-size:.87rem;color:var(--muted);line-height:1.65}
+
+/* Stats strip */
+.stats-bar{background:linear-gradient(135deg,#1a0d20,#0f0a14);border-top:2px solid var(--purple);border-bottom:1px solid var(--border);padding:55px 5%}
+.stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;text-align:center}
+.sblock{position:relative}
+.sblock:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;bottom:20%;width:1px;background:rgba(158,74,136,.15)}
+.sblock strong{display:block;font-family:var(--fh);font-size:2.2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.sblock span{display:block;font-size:.72rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:.4rem}
+
+/* Packages */
+.pkg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.pcard{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:2rem 1.6rem;display:flex;flex-direction:column;transition:all .3s;position:relative;overflow:hidden}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.5);border-color:var(--border)}
+.pcard.feat{background:linear-gradient(145deg,#1f0d22,#1a1035);border-color:var(--purple);border-width:1.5px}
+.pcard.feat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--grad)}
+.pop-badge{position:absolute;top:0;right:0;background:var(--grad);color:#fff;font-family:var(--fh);font-size:.6rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:.35rem .9rem;border-bottom-left-radius:8px}
+.picon{width:50px;height:50px;border-radius:12px;background:rgba(158,74,136,.1);border:1px solid rgba(158,74,136,.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.2rem}
+.ptier{font-family:var(--fh);font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:.4rem}
+.pname{font-family:var(--fh);font-size:1.65rem;font-weight:900;margin-bottom:1.5rem;letter-spacing:-.5px}
+.pfeats{list-style:none;flex:1;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem}
+.pfeats li{display:flex;align-items:flex-start;gap:.7rem;font-size:.87rem;color:var(--muted);line-height:1.4}
+.chk{width:18px;height:18px;border-radius:50%;background:rgba(158,74,136,.15);border:1px solid rgba(158,74,136,.3);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--pink);flex-shrink:0;margin-top:.1rem}
+.pctas{display:flex;flex-direction:column;gap:.6rem}
+
+/* Why */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.wcard{background:var(--card2);border:1px solid var(--border2);border-radius:var(--r);padding:2rem;transition:all .3s}
+.wcard:hover{border-color:var(--border);transform:translateY(-4px)}
+.wnum{font-family:var(--fh);font-size:3.5rem;font-weight:900;color:rgba(158,74,136,.12);line-height:1;margin-bottom:.5rem;letter-spacing:-2px}
+.wcard h3{font-family:var(--fh);font-size:1rem;font-weight:700;margin-bottom:.6rem}
+.wcard p{font-size:.87rem;color:var(--muted);line-height:1.65}
+
+/* Testimonials */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tcard{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:2rem;transition:all .3s;position:relative}
+.tcard::before{content:'"';position:absolute;top:.8rem;right:1.5rem;font-family:var(--fh);font-size:5rem;color:rgba(158,74,136,.08);line-height:1;font-weight:900}
+.tcard:hover{border-color:var(--border);transform:translateY(-4px)}
+.tstars{color:var(--amber);font-size:.9rem;margin-bottom:1rem;letter-spacing:2px}
+.ttext{font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:1.5rem}
+.tauthor{display:flex;align-items:center;gap:.9rem}
+.tavatar{width:44px;height:44px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0}
+.tauthor strong{font-family:var(--fh);font-size:.9rem;font-weight:700;display:block}
+.tauthor span{font-size:.78rem;color:var(--muted)}
+
+/* Media */
+.media-row{padding:50px 5%;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.media-row .lbl{text-align:center;font-family:var(--fh);font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:3px;font-weight:700;margin-bottom:2rem}
+.mlogos{display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.mlogo{font-family:var(--fh);font-size:.95rem;font-weight:800;color:rgba(255,255,255,.18);letter-spacing:.5px;transition:color .3s;cursor:default}
+.mlogo:hover{color:var(--pink)}
+
+/* CTA band */
+.cta-wrap{padding:0 5% 90px;position:relative;z-index:1}
+.cta-band{background:linear-gradient(135deg,#1a0520,#120d20);border:1.5px solid var(--border);border-radius:20px;padding:70px 60px;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(158,74,136,.18) 0%,transparent 60%);pointer-events:none}
+.cta-band h2{font-family:var(--fh);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900;margin-bottom:.8rem}
+.cta-band p{color:var(--muted);max-width:500px;margin:0 auto 2.5rem}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ══════════════════════════════════════════
+   ABOUT PAGE
+══════════════════════════════════════════ */
+.about-hero{padding:80px 5% 60px;background:radial-gradient(ellipse at 60% 30%,rgba(158,74,136,.12) 0%,transparent 60%),var(--bg2)}
+.about-hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-box{border-radius:20px;background:linear-gradient(135deg,var(--card),var(--card2));border:1.5px solid var(--border);padding:3rem;text-align:center}
+.about-lz-big{font-family:var(--fh);font-size:6rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.about-sub-big{font-size:.75rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-top:.5rem}
+.about-keycard{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:1.5rem;margin-top:1.5rem;border-left:3px solid var(--purple)}
+.about-keycard h4{font-family:var(--fh);font-size:.95rem;font-weight:700;color:var(--pink);margin-bottom:.5rem}
+.about-keycard p{font-size:.87rem;color:var(--muted);line-height:1.65}
+
+/* Key Features grid */
+.kf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
+.kf-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:2rem;transition:all .3s;border-left:3px solid var(--purple)}
+.kf-card:hover{border-color:var(--border);transform:translateY(-4px)}
+.kf-card h3{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--amber);margin-bottom:.7rem}
+.kf-card p{font-size:.88rem;color:var(--muted);line-height:1.65}
+
+/* ══════════════════════════════════════════
+   SERVICES PAGE
+══════════════════════════════════════════ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:2rem;transition:all .3s;text-align:center;cursor:pointer}
+.svc-card:hover{border-color:var(--border);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.svc-icon{font-size:2.8rem;margin-bottom:1.2rem;display:block}
+.svc-card h3{font-family:var(--fh);font-size:1.1rem;font-weight:700;margin-bottom:.6rem}
+.svc-card p{font-size:.87rem;color:var(--muted);line-height:1.65;margin-bottom:1.5rem}
+
+/* Lead programs */
+.lprog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.lprog-card{background:var(--card2);border:1px solid var(--border2);border-radius:var(--r);padding:1.8rem;transition:all .3s}
+.lprog-card:hover{border-color:var(--border);transform:translateY(-4px)}
+.lprog-card h3{font-family:var(--fh);font-size:.97rem;font-weight:700;margin-bottom:.6rem;color:var(--pink)}
+.lprog-card ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.2rem}
+.lprog-card ul li{font-size:.83rem;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.lprog-card ul li::before{content:'✦';color:var(--amber);font-size:.6rem;flex-shrink:0}
+
+/* Digital Programs */
+.dprog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.dprog-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1.8rem;transition:all .3s}
+.dprog-card:hover{border-color:var(--border);transform:translateY(-4px)}
+.dprog-card h3{font-family:var(--fh);font-size:.95rem;font-weight:700;margin-bottom:.6rem}
+.dprog-card p{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:1.2rem}
+
+/* ══════════════════════════════════════════
+   PACKAGE DETAIL PAGES
+══════════════════════════════════════════ */
+.pkg-detail-hero{padding:70px 5% 50px;background:radial-gradient(ellipse at 50% 30%,rgba(158,74,136,.14) 0%,transparent 60%),var(--bg)}
+.pkg-detail-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:3rem;align-items:start}
+.pkg-price{font-family:var(--fh);font-size:2.2rem;font-weight:900;margin-bottom:1.5rem}
+.pkg-price del{font-size:1.3rem;color:var(--muted);margin-right:.5rem;font-weight:400}
+.pkg-price .amt{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pkg-feats-list{list-style:none;display:flex;flex-direction:column;gap:.9rem;margin-bottom:2rem}
+.pkg-feats-list li{display:flex;align-items:flex-start;gap:.8rem;font-size:.92rem;color:var(--muted)}
+.pkg-feats-list li .dot{width:20px;height:20px;border-radius:50%;background:rgba(158,74,136,.15);border:1px solid rgba(158,74,136,.3);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--pink);flex-shrink:0;margin-top:.1rem}
+.pkg-sticky-box{background:var(--card2);border:1.5px solid var(--border);border-radius:20px;padding:2rem;position:sticky;top:90px}
+.pkg-sticky-box .pkg-price{font-size:1.8rem;margin-bottom:1.2rem}
+.psbox-btns{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.5rem}
+.psbox-info{font-size:.82rem;color:var(--muted);line-height:1.65}
+.psbox-info li{display:flex;align-items:center;gap:.5rem;padding:.3rem 0;border-bottom:1px solid var(--border2)}
+.psbox-info li::before{content:'✓';color:var(--amber);font-weight:700}
+
+/* ══════════════════════════════════════════
+   CONTACT PAGE
+══════════════════════════════════════════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1100px;margin:0 auto}
+.contact-info h3{font-family:var(--fh);font-size:1.5rem;font-weight:800;margin-bottom:1rem}
+.contact-info p{color:var(--muted);line-height:1.75;margin-bottom:2rem}
+.cinfo-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.cinfo-icon{width:46px;height:46px;border-radius:12px;background:rgba(158,74,136,.12);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.cinfo-item h4{font-family:var(--fh);font-size:.9rem;font-weight:700;margin-bottom:.25rem}
+.cinfo-item p{color:var(--muted);font-size:.87rem;margin-bottom:0}
+.contact-form{background:var(--card2);border:1.5px solid var(--border);border-radius:20px;padding:2.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-family:var(--fh);font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--card);border:1.5px solid var(--border2);border-radius:8px;padding:.75rem 1rem;color:var(--text);font-family:var(--fb);font-size:.9rem;transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--purple)}
+.form-group textarea{min-height:130px;resize:vertical}
+.form-success{display:none;background:rgba(158,74,136,.12);border:1px solid var(--border);border-radius:10px;padding:1.2rem;text-align:center;margin-top:1rem}
+.form-success .tick{font-size:2rem;margin-bottom:.5rem}
+.form-success p{color:var(--pink);font-family:var(--fh);font-weight:700}
+
+/* ══════════════════════════════════════════
+   LOGIN PAGE
+══════════════════════════════════════════ */
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 5% 60px;background:radial-gradient(ellipse at 50% 40%,rgba(158,74,136,.12) 0%,transparent 60%),var(--bg)}
+.login-box{background:var(--card2);border:1.5px solid var(--border);border-radius:20px;padding:2.8rem;width:100%;max-width:420px}
+.login-box h2{font-family:var(--fh);font-size:1.8rem;font-weight:900;margin-bottom:.4rem}
+.login-box p{color:var(--muted);font-size:.9rem;margin-bottom:2rem}
+.login-footer{text-align:center;margin-top:1.5rem;font-size:.85rem;color:var(--muted)}
+.login-footer a{color:var(--pink);cursor:pointer;font-weight:600;text-decoration:none}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{background:var(--bg2);border-top:2px solid var(--border);padding:70px 5% 30px}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.fbrand p{color:var(--muted);font-size:.88rem;line-height:1.75;max-width:280px;margin-bottom:1.5rem}
+.fcontact{font-size:.85rem;color:var(--muted);line-height:2}
+.fcontact a{color:var(--pink);text-decoration:none}
+.slinks{display:flex;gap:.7rem;margin-top:1.5rem}
+.slink{width:38px;height:38px;border-radius:9px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--fh);font-size:.68rem;font-weight:700;text-decoration:none;transition:all .2s;cursor:pointer}
+.slink:hover{border-color:var(--purple);color:var(--pink);background:rgba(158,74,136,.08)}
+.fcol h4{font-family:var(--fh);font-size:.85rem;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.5px;margin-bottom:1.2rem;padding-bottom:.5rem;border-bottom:2px solid var(--purple);display:inline-block}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.fcol ul a{color:var(--muted);text-decoration:none;font-size:.87rem;transition:color .2s;display:flex;align-items:center;gap:.4rem;cursor:pointer}
+.fcol ul a::before{content:'›';color:var(--pink)}
+.fcol ul a:hover{color:var(--pink)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:24px;border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.8rem;color:var(--muted)}
+.gstin{font-family:var(--fh);font-size:.72rem;font-weight:700;color:var(--amber);background:rgba(247,184,104,.08);border:1px solid rgba(247,184,104,.2);padding:.35rem .9rem;border-radius:6px;letter-spacing:.5px}
+
+/* ══════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(158,74,136,.4)}50%{box-shadow:0 0 0 12px rgba(158,74,136,0)}}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:1100px){
+  .pkg-grid{grid-template-columns:repeat(2,1fr)}
+  .income-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:2rem}
+  .hero-inner,.about-hero-inner,.pkg-detail-inner,.contact-grid{grid-template-columns:1fr}
+  .hero-vis,.about-img-wrap{display:none}
+  .pkg-detail-inner{grid-template-columns:1fr}
+  .kf-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-acts{display:none}
+  .hbg{display:flex}
+  .pkg-grid,.services-grid,.lprog-grid,.dprog-grid,.tgrid,.why-grid,.income-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{grid-template-columns:1fr}
+  .cta-band{padding:40px 24px}
+  .cta-wrap{padding:0 4% 60px}
+  .form-row{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .mlogos{gap:1.5rem}
+  .hero-stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav id="nav">
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="logo-badge">LZ</div>
+    <span class="logo-text">Leadz<span>In</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" data-page="home">Home</a></li>
+    <li><a onclick="showPage('about')" data-page="about">About Us</a></li>
+    <li class="nav-dropdown">
+      <a data-page="services">Services</a>
+      <div class="dd">
+        <a onclick="showPage('services')">🚀 Drop Shipping</a>
+        <a onclick="showPage('services')">🧱 Website Builder</a>
+        <a onclick="showPage('services')">🤖 AI Chatbot</a>
+        <a onclick="showPage('services')">✈️ Travel Business</a>
+        <a onclick="showPage('services')">📇 Hello Card Business</a>
+      </div>
+    </li>
+    <li><a onclick="showPage('packages')" data-page="packages">Packages</a></li>
+    <li><a onclick="showPage('contact')" data-page="contact">Contact</a></li>
+  </ul>
+  <div class="nav-acts">
+    <a class="btn-ghost" onclick="showPage('login')">Login</a>
+    <a class="btn-pri" onclick="showPage('packages')">Enroll Now</a>
+  </div>
+  <div class="hbg" onclick="toggleMob()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mob-menu" id="mobMenu">
+  <a onclick="showPage('home');toggleMob()">🏠 Home</a>
+  <a onclick="showPage('about');toggleMob()">👤 About Us</a>
+  <a onclick="showPage('services');toggleMob()">🚀 Drop Shipping</a>
+  <a onclick="showPage('services');toggleMob()">🧱 Website Builder</a>
+  <a onclick="showPage('services');toggleMob()">🤖 AI Chatbot</a>
+  <a onclick="showPage('services');toggleMob()">✈️ Travel Business</a>
+  <a onclick="showPage('services');toggleMob()">📇 Hello Card</a>
+  <a onclick="showPage('packages');toggleMob()">📦 Packages</a>
+  <a onclick="showPage('contact');toggleMob()">✉️ Contact</a>
+  <a onclick="showPage('login');toggleMob()" style="margin-top:.5rem" class="btn-ghost">Login</a>
+  <a onclick="showPage('packages');toggleMob()" class="btn-pri btn-lg" style="text-align:center;margin-top:.5rem">Enroll Now</a>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">⭐ We Learn • We Earn • We Travel</div>
+        <h1>Acquire <span class="g">Financial Abundance</span> by Mastering a High-Paying Skill</h1>
+        <p class="hero-sub">With everything going digital, keep up with the changes using Leadzin's Training Programs. The sky is the limit — follow our trainings and become a successful entrepreneur earning a 6-Figure income per month.</p>
+        <div class="hero-ctas">
+          <a class="btn-pri btn-lg" onclick="showPage('packages')">Enroll Now →</a>
+          <a class="btn-ghost btn-lg" onclick="showPage('about')">Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><strong class="counter" data-target="10000">0</strong><span>Learners & Earners</span></div>
+          <div class="hstat"><strong class="counter" data-target="8">0</strong><span>Income Streams</span></div>
+          <div class="hstat"><strong class="counter" data-target="50">0</strong><span>Cities Reached</span></div>
+        </div>
+      </div>
+      <div class="hero-vis">
+        <div class="orbit">
+          <div class="odot d1"></div><div class="odot d2"></div><div class="odot d3"></div><div class="odot d4"></div>
+          <div class="orbit-inner">
+            <div class="orbit-center">
+              <span class="lz">LZ</span>
+              <span class="tag">We Learn<br>We Earn • We Travel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="mtrack">
+      <span class="mitem">Drop Shipping</span><span class="mitem">Website Building</span><span class="mitem">AI Chatbot</span><span class="mitem">Travel Business</span><span class="mitem">Digital Services</span><span class="mitem">Reselling</span><span class="mitem">Hello Card</span><span class="mitem">Financial Freedom</span>
+      <span class="mitem">Drop Shipping</span><span class="mitem">Website Building</span><span class="mitem">AI Chatbot</span><span class="mitem">Travel Business</span><span class="mitem">Digital Services</span><span class="mitem">Reselling</span><span class="mitem">Hello Card</span><span class="mitem">Financial Freedom</span>
+    </div>
+  </div>
+
+  <!-- 8 INCOME SOURCES -->
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="sec-head ctr fade-in">
+        <span class="sec-label">What We Offer</span>
+        <h2 class="sec-title">8 <span class="g">Income Sources</span></h2>
+        <p class="sec-sub">Leadzin delivers best-in-class customised business packages and educational programs to help you in every stage of your journey to Financial Freedom.</p>
+      </div>
+      <div class="income-grid">
+        <div class="icard fade-in"><div class="iicon">💻</div><h3>Digital Services</h3><p>Sell digital products and services online with minimal startup costs and maximum earning potential.</p></div>
+        <div class="icard fade-in"><div class="iicon">🔄</div><h3>Reselling</h3><p>Start your reselling business and earn profits by connecting buyers with quality products.</p></div>
+        <div class="icard fade-in"><div class="iicon">✈️</div><h3>Tours & Travel Business</h3><p>Launch a travel business and earn by curating unforgettable trips and experiences.</p></div>
+        <div class="icard fade-in"><div class="iicon">🚀</div><h3>Dropshipping</h3><p>Sell 5000+ products online without holding inventory — perfect for e-commerce beginners.</p></div>
+        <div class="icard fade-in"><div class="iicon">🧱</div><h3>Website Building</h3><p>Build stunning websites for clients — no prior coding experience needed to get started.</p></div>
+        <div class="icard fade-in"><div class="iicon">🤖</div><h3>White Label AI Automation</h3><p>Resell powerful AI & automation tools to businesses under your own brand for recurring income.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-grid">
+      <div class="sblock"><strong class="counter" data-target="10000">0</strong><span>Total Learners & Earners</span></div>
+      <div class="sblock"><strong class="counter" data-target="8">0</strong><span>Income Streams</span></div>
+      <div class="sblock"><strong class="counter" data-target="50">0</strong><span>Cities Reached</span></div>
+      <div class="sblock"><strong class="counter" data-target="18">0</strong><span>Educational Programs</span></div>
+      <div class="sblock"><strong class="counter" data-target="4">0</strong><span>Business Packages</span></div>
+      <div class="sblock"><strong class="counter" data-target="10">0</strong><span>International Trips</span></div>
+    </div>
+  </div>
+
+  <!-- PACKAGES PREVIEW -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head ctr fade-in">
+        <span class="sec-label">Choose Your Plan</span>
+        <h2 class="sec-title">LeadzIn <span class="g">Packages</span></h2>
+        <p class="sec-sub">Every package includes real mentorship, community access, and business setup support.</p>
+      </div>
+      <div class="pkg-grid">
+        <div class="pcard fade-in">
+          <div class="picon">🌱</div><div class="ptier">Starter</div><div class="pname">CLASSIC</div>
+          <ul class="pfeats">
+            <li><span class="chk">✓</span>2 Income Streams</li>
+            <li><span class="chk">✓</span>4+ Programs, 70+ Lessons</li>
+            <li><span class="chk">✓</span>Earning Portal Access</li>
+            <li><span class="chk">✓</span>Community Support</li>
+          </ul>
+          <div class="pctas">
+            <a class="btn-pri" style="text-align:center;padding:.7rem 1rem" href="https://leadzin.in/cart/?add-to-cart=23219" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('classic')">Learn More</a>
+          </div>
+        </div>
+        <div class="pcard fade-in">
+          <div class="picon">⚡</div><div class="ptier">Growth</div><div class="pname">ULTIMATE</div>
+          <ul class="pfeats">
+            <li><span class="chk">✓</span>4 Income Streams</li>
+            <li><span class="chk">✓</span>6+ Programs, 90+ Lessons</li>
+            <li><span class="chk">✓</span>E-commerce Setup</li>
+            <li><span class="chk">✓</span>Lifetime Access</li>
+          </ul>
+          <div class="pctas">
+            <a class="btn-pri" style="text-align:center;padding:.7rem 1rem" href="https://leadzin.in/cart/?add-to-cart=23212" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('ultimate')">Learn More</a>
+          </div>
+        </div>
+        <div class="pcard feat fade-in">
+          <div class="pop-badge">Most Popular</div>
+          <div class="picon">🏆</div><div class="ptier">Professional</div><div class="pname">PREMIUM</div>
+          <ul class="pfeats">
+            <li><span class="chk">✓</span>5 Income Streams</li>
+            <li><span class="chk">✓</span>9+ Programs, 120+ Lessons</li>
+            <li><span class="chk">✓</span>Official Certificate</li>
+            <li><span class="chk">✓</span>Travel Rewards</li>
+          </ul>
+          <div class="pctas">
+            <a class="btn-pri" style="text-align:center;padding:.7rem 1rem" href="https://leadzin.in/cart/?add-to-cart=23201" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('premium')">Learn More</a>
+          </div>
+        </div>
+        <div class="pcard fade-in">
+          <div class="picon">👑</div><div class="ptier">Elite</div><div class="pname">SUPREME</div>
+          <ul class="pfeats">
+            <li><span class="chk">✓</span>7+ Income Streams</li>
+            <li><span class="chk">✓</span>18+ Programs, 150+ Lessons</li>
+            <li><span class="chk">✓</span>Lifetime Access</li>
+            <li><span class="chk">✓</span>International Trips + VIP</li>
+          </ul>
+          <div class="pctas">
+            <a class="btn-pri" style="text-align:center;padding:.7rem 1rem" href="https://leadzin.in/cart/?add-to-cart=23192" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('supreme')">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="sec-head ctr fade-in">
+        <span class="sec-label">Our Edge</span>
+        <h2 class="sec-title">Why Choose <span class="g">LeadzIn</span></h2>
+      </div>
+      <div class="why-grid">
+        <div class="wcard fade-in"><div class="wnum">01</div><h3>Real Business Skills</h3><p>Step-by-step practical training that works in today's digital economy — no theory, just results.</p></div>
+        <div class="wcard fade-in"><div class="wnum">02</div><h3>Multiple Income Streams</h3><p>Diversify across 8+ income sources so you're never dependent on a single source of income.</p></div>
+        <div class="wcard fade-in"><div class="wnum">03</div><h3>Mentorship & Community</h3><p>10,000+ entrepreneurs and dedicated mentors who are deeply invested in your success.</p></div>
+        <div class="wcard fade-in"><div class="wnum">04</div><h3>Work From Anywhere</h3><p>Build an online business that lets you earn from any city, any country — on your own terms.</p></div>
+        <div class="wcard fade-in"><div class="wnum">05</div><h3>Proven Track Record</h3><p>Students across 50+ cities have successfully built income streams through our programs since 2021.</p></div>
+        <div class="wcard fade-in"><div class="wnum">06</div><h3>Travel While You Earn</h3><p>Premium packages include international trips — because financial freedom means exploring the world.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head ctr fade-in">
+        <span class="sec-label">Testimonials</span>
+        <h2 class="sec-title">Success Stories of <span class="g">LeadzIn</span></h2>
+      </div>
+      <div class="tgrid">
+        <div class="tcard fade-in"><div class="tstars">★★★★★</div><p class="ttext">Joining LeadzIn completely changed my financial situation. Within 6 months of following the training, I started earning consistently from dropshipping and digital services combined.</p><div class="tauthor"><div class="tavatar">RA</div><div><strong>Rahul A.</strong><span>Mumbai, Maharashtra</span></div></div></div>
+        <div class="tcard fade-in"><div class="tstars">★★★★★</div><p class="ttext">The SUPREME package gave me access to so many income streams. The travel business training was a total eye-opener — I had no idea you could earn this well in this field!</p><div class="tauthor"><div class="tavatar">PS</div><div><strong>Priya S.</strong><span>Pune, Maharashtra</span></div></div></div>
+        <div class="tcard fade-in"><div class="tstars">★★★★★</div><p class="ttext">What I love most is the community. You're never alone in your journey. The mentors are always available and the group keeps you motivated every single day.</p><div class="tauthor"><div class="tavatar">AK</div><div><strong>Arjun K.</strong><span>Hyderabad, Telangana</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIA -->
+  <div class="media-row fade-in">
+    <p class="lbl">Media Presence</p>
+    <div class="mlogos">
+      <span class="mlogo">TIMES OF INDIA</span><span class="mlogo">BUSINESS STANDARD</span><span class="mlogo">NDTV</span><span class="mlogo">ECONOMIC TIMES</span><span class="mlogo">INDIA TV</span>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <div class="cta-band fade-in">
+      <h2>Ready to Start Your <span class="g">6-Figure Journey?</span></h2>
+      <p>Join 10,000+ learners who have already taken the first step towards financial freedom with LeadzIn's proven programs.</p>
+      <div class="cta-btns">
+        <a class="btn-pri btn-lg" onclick="showPage('packages')">Enroll Now →</a>
+        <a class="btn-ghost btn-lg" onclick="showPage('contact')">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: ABOUT
+════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="about-hero-inner">
+      <div>
+        <span class="sec-label">About Us</span>
+        <h2 class="sec-title" style="margin-bottom:1.2rem">We Learn, We Earn, <span class="g">We Travel.</span></h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem">Leadzin is a leading Ed-tech company with various other tech sectors that's here to make your learning journey into an online business as smooth and rewarding as possible. At Leadzin, we help you start your online business with a range of income streams to suit your needs.</p>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem">Leadzin delivers best-in-class specially customised business packages and educational programs to align with the demands of today's dynamic digital era and to guide individuals through every stage of the entrepreneurial process.</p>
+        <div class="about-keycard">
+          <h4>⚠️ Be Honest With Yourself First</h4>
+          <p>It will not be easy. It will take hard work and dedication from YOU. If you're ready to commit and go all in, you'll discover a system that will bring you predictable, reliable, and consistent flow of MONEY.</p>
+        </div>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+          <a class="btn-pri btn-lg" onclick="showPage('packages')">View Packages</a>
+          <a class="btn-ghost btn-lg" onclick="showPage('contact')">Get In Touch</a>
+        </div>
+      </div>
+      <div class="about-img-wrap">
+        <div class="about-img-box">
+          <div class="about-lz-big">LZ</div>
+          <div class="about-sub-big">Est. 2021 • Pune, India</div>
+          <div style="margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="background:rgba(158,74,136,.1);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center">
+              <div style="font-family:var(--fh);font-size:1.6rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">10K+</div>
+              <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Learners</div>
+            </div>
+            <div style="background:rgba(239,114,128,.1);border:1px solid rgba(239,114,128,.2);border-radius:12px;padding:1rem;text-align:center">
+              <div style="font-family:var(--fh);font-size:1.6rem;font-weight:900;background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">50+</div>
+              <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Cities</div>
+            </div>
+            <div style="background:rgba(247,184,104,.1);border:1px solid rgba(247,184,104,.2);border-radius:12px;padding:1rem;text-align:center">
+              <div style="font-family:var(--fh);font-size:1.6rem;font-weight:900;color:var(--amber)">8+</div>
+              <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Income Streams</div>
+            </div>
+            <div style="background:rgba(158,74,136,.1);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center">
+              <div style="font-family:var(--fh);font-size:1.6rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">2021</div>
+              <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Founded</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head ctr fade-in">
+        <span class="sec-label">Key Features</span>
+        <h2 class="sec-title">What Sets <span class="g">Us Apart</span></h2>
+      </div>
+      <div class="kf-grid">
+        <div class="kf-card fade-in"><h3>📚 Comprehensive Education</h3><p>Our courses cover digital marketing, e-commerce, affiliate marketing, content creation, and more — everything essential for online business success.</p></div>
+        <div class="kf-card fade-in"><h3>💰 Multiple Income Streams</h3><p>We help individuals establish 6+ income streams to secure their financial future. Diversification is key to lasting financial freedom.</p></div>
+        <div class="kf-card fade-in"><h3>🧑‍💼 Expert Guidance</h3><p>Our team comprises seasoned professionals and industry experts with years of hands-on experience, including guidance from our Founder and Co-Founder.</p></div>
+        <div class="kf-card fade-in"><h3>🌐 Accessible Learning</h3><p>Whether you're a complete fresher or a seasoned entrepreneur, our courses are designed to be accessible and user-friendly for all backgrounds and expertise levels.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-wrap">
+    <div class="cta-band fade-in">
+      <h2>Ready to <span class="g">Start Your Journey?</span></h2>
+      <p>Choose a package that matches your ambition and take the first step today.</p>
+      <div class="cta-btns">
+        <a class="btn-pri btn-lg" onclick="showPage('packages')">View Packages →</a>
+        <a class="btn-ghost btn-lg" onclick="showPage('contact')">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: SERVICES
+════════════════════════════════════════ -->
+<div class="page" id="page-services">
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head ctr fade-in">
+        <span class="sec-label">Our Services</span>
+        <h2 class="sec-title">LeadzIn <span class="g">Business Services</span></h2>
+        <p class="sec-sub">Five powerful service verticals — each a complete income opportunity for you to build and own.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card fade-in"><span class="svc-icon">🚀</span><h3>Drop Shipping</h3><p>Build a dropshipping business with 5000+ unique products. No inventory needed — sell, earn, scale.</p><a class="btn-pri" style="padding:.6rem 1.4rem" href="https://leadzin.in/leadzinkart-details/" target="_blank">Explore →</a></div>
+        <div class="svc-card fade-in"><span class="svc-icon">🧱</span><h3>Website Builder</h3><p>Create professional websites for clients using our guided framework. No coding required to start earning.</p><a class="btn-pri" style="padding:.6rem 1.4rem" href="https://leadzin.in/buildzin-details/" target="_blank">Explore →</a></div>
+        <div class="svc-card fade-in"><span class="svc-icon">🤖</span><h3>AI Chatbot</h3><p>White-label AI automation and chatbot solutions — sell them to businesses and earn recurring revenue.</p><a class="btn-pri" style="padding:.6rem 1.4rem" href="https://leadzin.in/chatzin-details/" target="_blank">Explore →</a></div>
+        <div class="svc-card fade-in"><span class="svc-icon">✈️</span><h3>Travel Business</h3><p>Start your own travel business — book trips, earn commissions, and grow a loyal customer base.</p><a class="btn-pri" style="padding:.6rem 1.4rem" href="https://leadzin.in/tripzin-details/" target="_blank">Explore →</a></div>
+        <div class="svc-card fade-in"><span class="svc-icon">📇</span><h3>Hello Card Business</h3><p>Stand out with digital business cards. Modern, smart, and powerful — powered by LeadzIn.</p><a class="btn-pri" style="padding:.6rem 1.4rem" href="https://leadzin.in/vcard-whatsapp/" target="_blank">Explore →</a></div>
+        <div class="svc-card fade-in"><span class="svc-icon">🎓</span><h3>All Packages</h3><p>Bundle multiple services together with our business packages for maximum income and growth potential.</p><a class="btn-pri" style="padding:.6rem 1.4rem" onclick="showPage('packages')">View Packages →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="sec-head ctr fade-in">
+        <span class="sec-label">Lead Programs</span>
+        <h2 class="sec-title">Lead Generation <span class="g">Programs</span></h2>
+      </div>
+      <div class="lprog-grid">
+        <div class="lprog-card fade-in"><h3>Premium Lead Generation Mastery</h3><ul><li>Certification of the Program</li><li>Lifetime Access</li><li>Earning Opportunity</li><li>HD Video Series</li></ul><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-amber" href="https://leadzin.in/cart/?add-to-cart=22089" target="_blank">Buy Now</a><a class="btn-outline" href="https://leadzin.in/course/premium-lead-generation-mastery-program/" target="_blank">Learn More</a></div></div>
+        <div class="lprog-card fade-in"><h3>Advanced Lead Generation</h3><ul><li>Certification of the Program</li><li>Lifetime Access</li><li>Earning Opportunity</li><li>HD Video Series</li></ul><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-amber" href="https://leadzin.in/cart/?add-to-cart=22896" target="_blank">Buy Now</a><a class="btn-outline" href="https://leadzin.in/course/advanced-lead-generation-program" target="_blank">Learn More</a></div></div>
+        <div class="lprog-card fade-in"><h3>Lead Generation As A Beginner</h3><ul><li>Certification of the Program</li><li>Lifetime Access</li><li>Earning Opportunity</li><li>HD Video Series</li></ul><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-amber" href="https://leadzin.in/cart/?add-to-cart=22898" target="_blank">Buy Now</a><a class="btn-outline" href="https://leadzin.in/course/lead-generation-as-a-beginner/" target="_blank">Learn More</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head ctr fade-in">
+        <span class="sec-label">Digital Marketing</span>
+        <h2 class="sec-title">Digital Marketing <span class="g">Programs</span></h2>
+      </div>
+      <div class="dprog-grid">
+        <div class="dprog-card fade-in"><h3>📘 Facebook Ads Mastery</h3><p>10 modules, 35 lessons. Learn in-depth how to create Facebook & Instagram ads with sample landing pages.</p><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-pri" style="padding:.55rem 1rem;font-size:.82rem" href="https://leadzin.in/cart/?add-to-cart=18263" target="_blank">Buy Now</a><a class="btn-outline" href="https://leadzin.in/course/facebook-mastery-course/" target="_blank">Learn More</a></div></div>
+        <div class="dprog-card fade-in"><h3>📗 Quora Marketing Mastery</h3><p>21 modules of HD videos. Learn to run Ads on Quora and implement strategies to target the right clients.</p><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-pri" style="padding:.55rem 1rem;font-size:.82rem" href="https://leadzin.in/cart/?add-to-cart=18264" target="_blank">Buy Now</a><a class="btn-outline" href="https://leadzin.in/course/complete-guide-to-quora-marketing/" target="_blank">Learn More</a></div></div>
+        <div class="dprog-card fade-in"><h3>📙 Affiliate Marketing Mastery</h3><p>9 modules & 20+ lessons in 4K HD. Start earning on Day 1 in Hindi & English language.</p><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-pri" style="padding:.55rem 1rem;font-size:.82rem" href="https://leadzin.in/cart/?add-to-cart=21242" target="_blank">Buy Now</a><a class="btn-outline" href="https://leadzin.in/course/affiliate-marketing-mastery-program/" target="_blank">Learn More</a></div></div>
+        <div class="dprog-card fade-in"><h3>📧 Email Marketing Programs</h3><p>15+ lessons. Discover the right strategies to grow your business and automate your email marketing.</p><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-pri" style="padding:.55rem 1rem;font-size:.82rem" href="https://leadzin.in/cart/?add-to-cart=21241" target="_blank">Buy Now</a><a class="btn-outline" href="https://leadzin.in/course/email-marketing-course/" target="_blank">Learn More</a></div></div>
+        <div class="dprog-card fade-in"><h3>📱 Instagram Growth & Reels</h3><p>10+ modules & 30+ lessons in 4K HD. Learn the Instagram algorithm, reels strategy, and growth tactics.</p><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-pri" style="padding:.55rem 1rem;font-size:.82rem" href="https://leadzin.in/cart/?add-to-cart=18264" target="_blank">Buy Now</a><a class="btn-outline" href="https://leadzin.in/services-2/" target="_blank">Learn More</a></div></div>
+        <div class="dprog-card fade-in"><h3>🎬 Video Editing Mastery</h3><p>Learn to edit professional videos, create content for clients, and build a video editing freelance business.</p><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-pri" style="padding:.55rem 1rem;font-size:.82rem" href="https://leadzin.in/services-2/" target="_blank">Buy Now</a><a class="btn-outline" href="https://leadzin.in/course/video-editing-mastery-course/" target="_blank">Learn More</a></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: PACKAGES
+════════════════════════════════════════ -->
+<div class="page" id="page-packages">
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head ctr fade-in">
+        <span class="sec-label">Business Packages</span>
+        <h2 class="sec-title">LeadzIn <span class="g">Business Packages</span></h2>
+        <p class="sec-sub">Choose the package that matches your ambition. All packages include community access, real mentorship, and lifetime support.</p>
+      </div>
+      <div class="pkg-grid">
+        <div class="pcard fade-in">
+          <div class="picon">🌱</div><div class="ptier">Starter</div><div class="pname">CLASSIC</div>
+          <ul class="pfeats">
+            <li><span class="chk">✓</span>2 Income Streams</li>
+            <li><span class="chk">✓</span>4+ Programs & 70+ Lessons</li>
+            <li><span class="chk">✓</span>Earning Portal Access</li>
+            <li><span class="chk">✓</span>Lifetime Access</li>
+            <li><span class="chk">✓</span>Certificate of Completion</li>
+            <li><span class="chk">✓</span>Community Support</li>
+          </ul>
+          <div class="pctas">
+            <a class="btn-pri" style="text-align:center;padding:.7rem 1rem" href="https://leadzin.in/cart/?add-to-cart=23219" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('classic')">Learn More</a>
+          </div>
+        </div>
+        <div class="pcard fade-in">
+          <div class="picon">⚡</div><div class="ptier">Growth</div><div class="pname">ULTIMATE</div>
+          <ul class="pfeats">
+            <li><span class="chk">✓</span>4 Income Streams</li>
+            <li><span class="chk">✓</span>6+ Programs & 90+ Lessons</li>
+            <li><span class="chk">✓</span>E-commerce Setup</li>
+            <li><span class="chk">✓</span>Lifetime Access</li>
+            <li><span class="chk">✓</span>Certificate of Completion</li>
+            <li><span class="chk">✓</span>Earning Portal Access</li>
+          </ul>
+          <div class="pctas">
+            <a class="btn-pri" style="text-align:center;padding:.7rem 1rem" href="https://leadzin.in/cart/?add-to-cart=23212" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('ultimate')">Learn More</a>
+          </div>
+        </div>
+        <div class="pcard feat fade-in">
+          <div class="pop-badge">Most Popular</div>
+          <div class="picon">🏆</div><div class="ptier">Professional</div><div class="pname">PREMIUM</div>
+          <ul class="pfeats">
+            <li><span class="chk">✓</span>5 Income Streams</li>
+            <li><span class="chk">✓</span>9+ Programs & 120+ Lessons</li>
+            <li><span class="chk">✓</span>Official Certificate</li>
+            <li><span class="chk">✓</span>Priority Mentorship</li>
+            <li><span class="chk">✓</span>Travel Rewards</li>
+            <li><span class="chk">✓</span>Earning Portal Access</li>
+          </ul>
+          <div class="pctas">
+            <a class="btn-pri" style="text-align:center;padding:.7rem 1rem" href="https://leadzin.in/cart/?add-to-cart=23201" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('premium')">Learn More</a>
+          </div>
+        </div>
+        <div class="pcard fade-in">
+          <div class="picon">👑</div><div class="ptier">Elite</div><div class="pname">SUPREME</div>
+          <ul class="pfeats">
+            <li><span class="chk">✓</span>7+ Income Streams</li>
+            <li><span class="chk">✓</span>18+ Programs, 150+ Lessons</li>
+            <li><span class="chk">✓</span>Lifetime Access</li>
+            <li><span class="chk">✓</span>VIP Community & Masterclasses</li>
+            <li><span class="chk">✓</span>International Trips</li>
+            <li><span class="chk">✓</span>Free Promotional Materials</li>
+          </ul>
+          <div class="pctas">
+            <a class="btn-pri" style="text-align:center;padding:.7rem 1rem" href="https://leadzin.in/cart/?add-to-cart=23192" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('supreme')">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════ PACKAGE DETAIL: SUPREME ════════════ -->
+<div class="page" id="page-supreme">
+  <div class="pkg-detail-hero">
+    <div class="pkg-detail-inner wrap">
+      <div>
+        <a onclick="showPage('packages')" style="color:var(--pink);font-family:var(--fh);font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1.5rem">← Back to Packages</a>
+        <div class="ptier">Elite Package</div>
+        <h1 class="sec-title" style="margin-bottom:1rem">SUPREME <span class="g">Package</span></h1>
+        <div class="pkg-price"><del>₹22,500</del> <span class="amt">₹14,999</span></div>
+        <ul class="pkg-feats-list">
+          <li><span class="dot">✓</span>7+ Income Streams — Digital Products, Dropshipping, Reselling, WhatsApp Automation, Website Builder, Travel Business, Digital Seller</li>
+          <li><span class="dot">✓</span>18+ Programs (150+ Lessons)</li>
+          <li><span class="dot">✓</span>E-Commerce Dropshipping Business with 5000+ Unique Products</li>
+          <li><span class="dot">✓</span>Access to All White-Label Solutions</li>
+          <li><span class="dot">✓</span>Become a Supplier With Us</li>
+          <li><span class="dot">✓</span>Get Access to Earning Portal</li>
+          <li><span class="dot">✓</span>Certificate of Completion</li>
+          <li><span class="dot">✓</span>Multiple Downloadable Resources</li>
+          <li><span class="dot">✓</span>10+ E-Books For Your Earning Success</li>
+          <li><span class="dot">✓</span>Lifetime Access</li>
+          <li><span class="dot">✓</span>Weekly Payments</li>
+          <li><span class="dot">✓</span>Access to WhatsApp Group & 2 Telegram Groups</li>
+          <li><span class="dot">✓</span>FREE Ready-Made Reels & Canva Content</li>
+          <li><span class="dot">✓</span>Live Training Access</li>
+          <li><span class="dot">✓</span>Unlimited Earning Opportunity</li>
+          <li><span class="dot">✓</span>Free Promotional Materials</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pkg-sticky-box">
+          <div class="ptier">SUPREME — Elite</div>
+          <div class="pkg-price"><del>₹22,500</del> <span class="amt">₹14,999</span></div>
+          <div class="psbox-btns">
+            <a class="btn-pri btn-lg" style="text-align:center" href="https://leadzin.in/cart/?add-to-cart=21054" target="_blank">Buy Now — ₹14,999</a>
+            <a class="btn-outline" onclick="showPage('contact')">Ask a Question</a>
+          </div>
+          <ul class="psbox-info">
+            <li>7+ Income Streams</li><li>18+ Programs</li><li>150+ Lessons</li><li>Lifetime Access</li><li>Certificate Included</li><li>Weekly Payments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ PACKAGE DETAIL: PREMIUM ════════════ -->
+<div class="page" id="page-premium">
+  <div class="pkg-detail-hero">
+    <div class="pkg-detail-inner wrap">
+      <div>
+        <a onclick="showPage('packages')" style="color:var(--pink);font-family:var(--fh);font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1.5rem">← Back to Packages</a>
+        <div class="ptier">Professional Package</div>
+        <h1 class="sec-title" style="margin-bottom:1rem">PREMIUM <span class="g">Package</span></h1>
+        <ul class="pkg-feats-list">
+          <li><span class="dot">✓</span>5 Income Streams</li>
+          <li><span class="dot">✓</span>9+ Programs (120+ Lessons)</li>
+          <li><span class="dot">✓</span>Get Access to Earning Portal</li>
+          <li><span class="dot">✓</span>Lifetime Access</li>
+          <li><span class="dot">✓</span>Certificate of Completion</li>
+          <li><span class="dot">✓</span>Priority Mentorship</li>
+          <li><span class="dot">✓</span>Travel Rewards</li>
+          <li><span class="dot">✓</span>Downloadable Resources & E-Books</li>
+          <li><span class="dot">✓</span>WhatsApp Community Access</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pkg-sticky-box">
+          <div class="ptier">PREMIUM — Professional</div>
+          <div class="psbox-btns" style="margin-top:1rem">
+            <a class="btn-pri btn-lg" style="text-align:center" href="https://leadzin.in/cart/?add-to-cart=23201" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('contact')">Ask a Question</a>
+          </div>
+          <ul class="psbox-info" style="margin-top:1rem">
+            <li>5 Income Streams</li><li>9+ Programs</li><li>120+ Lessons</li><li>Lifetime Access</li><li>Certificate Included</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ PACKAGE DETAIL: ULTIMATE ════════════ -->
+<div class="page" id="page-ultimate">
+  <div class="pkg-detail-hero">
+    <div class="pkg-detail-inner wrap">
+      <div>
+        <a onclick="showPage('packages')" style="color:var(--pink);font-family:var(--fh);font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1.5rem">← Back to Packages</a>
+        <div class="ptier">Growth Package</div>
+        <h1 class="sec-title" style="margin-bottom:1rem">ULTIMATE <span class="g">Package</span></h1>
+        <ul class="pkg-feats-list">
+          <li><span class="dot">✓</span>4 Income Streams</li>
+          <li><span class="dot">✓</span>6+ Programs (90+ Lessons)</li>
+          <li><span class="dot">✓</span>E-commerce Setup Included</li>
+          <li><span class="dot">✓</span>Get Access to Earning Portal</li>
+          <li><span class="dot">✓</span>Lifetime Access</li>
+          <li><span class="dot">✓</span>Certificate of Completion</li>
+          <li><span class="dot">✓</span>1-on-1 Support Sessions</li>
+          <li><span class="dot">✓</span>Downloadable Resources</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pkg-sticky-box">
+          <div class="ptier">ULTIMATE — Growth</div>
+          <div class="psbox-btns" style="margin-top:1rem">
+            <a class="btn-pri btn-lg" style="text-align:center" href="https://leadzin.in/cart/?add-to-cart=23212" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('contact')">Ask a Question</a>
+          </div>
+          <ul class="psbox-info" style="margin-top:1rem">
+            <li>4 Income Streams</li><li>6+ Programs</li><li>90+ Lessons</li><li>E-commerce Setup</li><li>Lifetime Access</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ PACKAGE DETAIL: CLASSIC ════════════ -->
+<div class="page" id="page-classic">
+  <div class="pkg-detail-hero">
+    <div class="pkg-detail-inner wrap">
+      <div>
+        <a onclick="showPage('packages')" style="color:var(--pink);font-family:var(--fh);font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1.5rem">← Back to Packages</a>
+        <div class="ptier">Starter Package</div>
+        <h1 class="sec-title" style="margin-bottom:1rem">CLASSIC <span class="g">Package</span></h1>
+        <ul class="pkg-feats-list">
+          <li><span class="dot">✓</span>2 Income Streams</li>
+          <li><span class="dot">✓</span>4+ Programs (70+ Lessons)</li>
+          <li><span class="dot">✓</span>Get Access to Earning Portal</li>
+          <li><span class="dot">✓</span>Lifetime Access</li>
+          <li><span class="dot">✓</span>Certificate of Completion</li>
+          <li><span class="dot">✓</span>Community Support</li>
+          <li><span class="dot">✓</span>Basic Mentorship</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pkg-sticky-box">
+          <div class="ptier">CLASSIC — Starter</div>
+          <div class="psbox-btns" style="margin-top:1rem">
+            <a class="btn-pri btn-lg" style="text-align:center" href="https://leadzin.in/cart/?add-to-cart=23219" target="_blank">Buy Now</a>
+            <a class="btn-outline" onclick="showPage('contact')">Ask a Question</a>
+          </div>
+          <ul class="psbox-info" style="margin-top:1rem">
+            <li>2 Income Streams</li><li>4+ Programs</li><li>70+ Lessons</li><li>Community Support</li><li>Lifetime Access</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: CONTACT
+════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <section class="sec">
+    <div class="sec-head ctr fade-in wrap">
+      <span class="sec-label">Get In Touch</span>
+      <h2 class="sec-title">Contact <span class="g">Us</span></h2>
+      <p class="sec-sub">Your opinions are important to us. Whether it is a simple question or a valuable suggestion, we are here 24/7.</p>
+    </div>
+    <div class="contact-grid wrap">
+      <div class="contact-info fade-in">
+        <h3>Let's Talk <span class="g">Business</span></h3>
+        <p>Reach out to us via email, visit our office, or follow us on social media. We respond to all inquiries within 24 hours.</p>
+        <div class="cinfo-item"><div class="cinfo-icon">📍</div><div><h4>Address</h4><p>Salunkhe Vihar Road, Pune, Maharashtra, India – 411048</p></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">✉️</div><div><h4>Email</h4><p><a href="mailto:contact@leadzin.in" style="color:var(--pink)">contact@leadzin.in</a></p></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">📱</div><div><h4>Social</h4><p><a href="https://www.instagram.com/hussainkhalil_/" target="_blank" style="color:var(--pink)">@hussainkhalil_</a><br><a href="https://www.instagram.com/leadzin_official" target="_blank" style="color:var(--pink)">@leadzin_official</a></p></div></div>
+        <div style="margin-top:2rem">
+          <p style="font-family:var(--fh);font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem">Download Our App</p>
+          <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+            <a href="https://apps.apple.com/in/app/leadzin/id6451453778" target="_blank" class="btn-ghost" style="font-size:.8rem">🍎 App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.leadzin.app227714" target="_blank" class="btn-ghost" style="font-size:.8rem">🤖 Google Play</a>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="contact-form">
+          <h3 style="font-family:var(--fh);font-size:1.3rem;font-weight:800;margin-bottom:1.5rem">Send Us a <span class="g">Message</span></h3>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="Rahul" id="fn"></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Sharma" id="ln"></div>
+          </div>
+          <div class="form-group"><label>Phone / Mobile</label><input type="tel" placeholder="+91 XXXXX XXXXX" id="ph"></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com" id="em"></div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Tell us how we can help you..." id="msg"></textarea></div>
+          <button class="btn-pri btn-lg" style="width:100%;text-align:center" onclick="submitForm()">Send Message →</button>
+          <div class="form-success" id="formSuccess">
+            <div class="tick">✅</div>
+            <p>Thank you! We'll get back to you within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: LOGIN
+════════════════════════════════════════ -->
+<div class="page" id="page-login">
+  <div class="login-page">
+    <div class="login-box">
+      <h2>Welcome <span class="g">Back</span></h2>
+      <p>Login to your LeadzIn account to access your courses and earning portal.</p>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-pri btn-lg" style="width:100%;text-align:center;margin-bottom:1rem" onclick="window.open('https://leadzin.in/login-new','_blank')">Login to Account →</button>
+      <a class="btn-ghost" style="width:100%;text-align:center;display:block" onclick="showPage('packages')">Don't have an account? Enroll Now</a>
+      <div class="login-footer">
+        <a href="https://leadzin.in/login-new" target="_blank">Forgot password?</a> &nbsp;·&nbsp;
+        <a onclick="showPage('contact')">Need help?</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ FOOTER (shown on all pages) ════════ -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="fbrand">
+      <a class="nav-logo footer-logo" onclick="showPage('home')" style="margin-bottom:1rem;display:inline-flex">
+        <div class="logo-badge">LZ</div>
+        <span class="logo-text" style="margin-left:.5rem">Leadz<span>In</span></span>
+      </a>
+      <p>Leadzin Delivers Best-In-Class Specially Customised Business Packages And Educational Programs To Help You In Every Stage Of Your Journey to Financial Freedom.</p>
+      <div class="fcontact">
+        <div>📍 Salunkhe Vihar, Pune, Maharashtra – 411048</div>
+        <div>✉️ <a href="mailto:contact@leadzin.in">contact@leadzin.in</a></div>
+        <div>📸 <a href="https://www.instagram.com/hussainkhalil_/" target="_blank">@hussainkhalil_</a> | <a href="https://www.instagram.com/leadzin_official" target="_blank">@leadzin.ind</a></div>
+      </div>
+      <div class="slinks">
+        <a class="slink" href="https://www.instagram.com/leadzin_official" target="_blank">IG</a>
+        <a class="slink" href="#">YT</a>
+        <a class="slink" href="#">WA</a>
+        <a class="slink" href="#">FB</a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('about')">About</a></li>
+        <li><a onclick="showPage('services')">Services</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="https://leadzin.in/leadzinkart-details/" target="_blank">Drop Shipping</a></li>
+        <li><a href="https://leadzin.in/buildzin-details/" target="_blank">Website Builder</a></li>
+        <li><a href="https://leadzin.in/chatzin-details/" target="_blank">AI Chatbot</a></li>
+        <li><a href="https://leadzin.in/tripzin-details/" target="_blank">Travel Business</a></li>
+        <li><a href="https://leadzin.in/vcard-whatsapp/" target="_blank">Hello Card</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Policies</h4>
+      <ul>
+        <li><a href="https://leadzin.in/terms-conditions/" target="_blank">Terms & Conditions</a></li>
+        <li><a href="https://leadzin.in/privacy-policy/" target="_blank">Privacy Policy</a></li>
+        <li><a href="https://leadzin.in/refund-policy/" target="_blank">Refund Policy</a></li>
+        <li><a href="https://leadzin.in/affiliate-policy/" target="_blank">Partner Policy</a></li>
+        <li><a href="https://leadzin.in/legal-documents/" target="_blank">Legal Documents</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Copyright © 2021–2026 Leadzin. All rights reserved.</p>
+    <span class="gstin">GSTIN: 27AAFCL1245C1ZX</span>
+  </div>
+</footer>
+
+<script>
+// ── PAGE ROUTING ──────────────────────────
+function showPage(id) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target
+  const target = document.getElementById('page-' + id);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // Update active nav link
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+    a.classList.toggle('active-link', a.dataset.page === id);
+  });
+  // Re-trigger fade-ins on new page
+  setTimeout(initFadeIn, 100);
+  setTimeout(initCounters, 200);
+}
+
+// ── MOBILE MENU ───────────────────────────
+function toggleMob() {
+  document.getElementById('mobMenu').classList.toggle('open');
+}
+
+// ── FADE-IN ON SCROLL ─────────────────────
+function initFadeIn() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in:not(.vis)').forEach(el => io.observe(el));
+}
+initFadeIn();
+
+// ── COUNTER ANIMATION ─────────────────────
+function runCounter(el) {
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  const target = parseInt(el.dataset.target);
+  const dur = 2000, fps = 60;
+  const inc = target / (dur / (1000 / fps));
+  let current = 0;
+  const t = setInterval(() => {
+    current += inc;
+    if (current >= target) { current = target; clearInterval(t); }
+    el.textContent = target >= 1000 ? (current / 1000).toFixed(1) + 'K+' : Math.floor(current) + '+';
+  }, 1000 / fps);
+}
+
+function initCounters() {
+  const cio = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) runCounter(e.target); });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => { delete el.dataset.done; cio.observe(el); });
+}
+initCounters();
+
+// ── CONTACT FORM ──────────────────────────
+function submitForm() {
+  const fn = document.getElementById('fn').value;
+  const em = document.getElementById('em').value;
+  if (!fn || !em) {
+    alert('Please fill in your name and email.');
+    return;
+  }
+  document.getElementById('formSuccess').style.display = 'block';
+  document.querySelector('#page-contact .btn-pri.btn-lg').style.display = 'none';
+}
+
+// ── NAVBAR SCROLL ─────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.background =
+    window.scrollY > 50 ? 'rgba(15,10,20,0.98)' : 'rgba(15,10,20,0.94)';
+});
+</script>
+</body>
+</html>
